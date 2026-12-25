@@ -62,7 +62,7 @@ def load_pisces(fasta_path, disprot_seqs):
         unique_seqs.add(seq)
         records.append({
             "protein_id": record.id,
-            "group": "structured",
+            "group": "ordered",
             "length": len(seq),
             "disorder_content": 0.0,
             "sequence": seq,
@@ -79,5 +79,5 @@ if __name__ == "__main__":
     df.to_csv("data/cleaned_proteins.csv", index=False)
 
     print(f"Disordered proteins kept: {len(disordered_records)}")
-    print(f"Structured proteins kept: {len(ordered_records)}")
+    print(f"Ordered proteins kept: {len(ordered_records)}")
     print(f"Saved total {len(df)} proteins to data/cleaned_proteins.csv")
